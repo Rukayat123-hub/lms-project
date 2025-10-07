@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student View</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Library - Student View</h1>
+  </header>
+
+  <section class="book-list">
+    <h2>Available Books</h2>
+
+    <!-- 🔍 Search bar for students -->
+    <input type="text" id="searchStudent" placeholder="Search by title or author..." style="margin-bottom:10px; padding:5px; width:100%; max-width:300px;">
+
+    <table id="studentBookTable">
+      <thead>
+        <tr>
+          <th>Title</th><th>Author</th><th>Year</th><th>Status</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>

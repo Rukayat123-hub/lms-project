@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Librarian Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="dashboard">
+  <script>
+    // Protect page: check login status (using sessionStorage for safety)
+    if (sessionStorage.getItem("loggedIn") !== "true") {
+      window.location.href = "login.html";
+    }
+  </script>
+
+  <!-- Header -->
+  <header>
+    <h1>Librarian Dashboard</h1>
+    <button id="logoutBtn">Logout</button>
+  </header>
+
+  <!-- Add Book Form -->
+  <section class="form-section">
+    <h2>Add Book</h2>
+    <form id="bookForm">
+      <input type="text" id="title" placeholder="Book Title" required>
+      <input type="text" id="author" placeholder="Author" required>
+      <input type="number" id="year" placeholder="Year" required>
+      <select id="status">
+        <option value="available">Available</option>
+        <option value="checkedout">Checked Out</option>
+      </select>
+      <button type="submit">Add Book</button>
+    </form>
+  </section>
+
+  <!-- Book List -->
+  <section class="book-list">
+    <h2>All Books</h2>
+
+    <!-- 🔍 Search bar for librarian -->
+    <input type="text" id="searchLibrarian" placeholder="Search by title or author..." style="margin-bottom:10px; padding:5px; width:100%; max-width:300px;">
+
+    <table id="bookTable">
+      <thead>
+        <tr>
+          <th>Title</th><th>Author</th><th>Year</th><th>Status</th><th>Action</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
